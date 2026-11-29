@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "telestrator",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  // Static files from this folder (minus .assetsignore). Exact paths only, like Vercel without
+  // cleanUrls: /index.html is served as is, /index and /og 404. The worker maps "/" to index.html
+  // and proxies /relay/* to PostHog.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": ["/relay/*"]
+  },
+  // telestrator.tv is the site; www redirects to it (worker.js).
+  "routes": [
+    { "pattern": "telestrator.tv", "custom_domain": true },
+    { "pattern": "www.telestrator.tv", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
