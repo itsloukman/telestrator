@@ -1,0 +1,6 @@
+# Not part of the site (og.html is the template for og.png, kept out like in .vercelignore)
+.*
+wrangler.jsonc
+worker.js
+vercel.json
+og.html
