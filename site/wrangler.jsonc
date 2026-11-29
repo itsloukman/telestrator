@@ -12,5 +12,10 @@
     "html_handling": "none",
     "run_worker_first": ["/relay/*"]
   },
+  // telestrator.tv is the site; www redirects to it (worker.js).
+  "routes": [
+    { "pattern": "telestrator.tv", "custom_domain": true },
+    { "pattern": "www.telestrator.tv", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }

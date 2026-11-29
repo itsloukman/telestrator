@@ -9,6 +9,11 @@ const RELAY = [
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
+		// www.telestrator.tv sends visitors to telestrator.tv (308), as Vercel's domain setting did.
+		if (url.hostname === 'www.telestrator.tv') {
+			url.hostname = 'telestrator.tv';
+			return Response.redirect(url.toString(), 308);
+		}
 		const route = RELAY.find(([prefix]) => url.pathname.startsWith(prefix));
 		if (route) {
 			const target = route[1] + url.pathname.slice(route[0].length) + url.search;
